@@ -1,17 +1,17 @@
 package ticket.booking.services;
 
-import com.fasterxml.jackson.core.JsonParser;
+// import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import ticket.booking.entities.Ticket;
+// import ticket.booking.entities.Ticket;
 import ticket.booking.entities.Train;
 import ticket.booking.entities.User;
 import ticket.booking.util.UserServiceUtil;
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+// import java.nio.file.Files;
+// import java.nio.file.Paths;
 import java.util.*;
 
 public class UserBookingService {
@@ -74,9 +74,10 @@ public class UserBookingService {
     // todo: Complete this function
     public Boolean cancelBooking(String ticketId) {
 
-        Scanner s = new Scanner(System.in);
-        System.out.println("Enter the ticket id to cancel");
-        ticketId = s.next();
+        try (Scanner s = new Scanner(System.in)) {
+            System.out.println("Enter the ticket id to cancel");
+            ticketId = s.next();
+        }
 
         if (ticketId == null || ticketId.isEmpty()) {
             System.out.println("Ticket ID cannot be null or empty.");
